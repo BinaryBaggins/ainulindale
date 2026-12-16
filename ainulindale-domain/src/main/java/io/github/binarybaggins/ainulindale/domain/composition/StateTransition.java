@@ -12,9 +12,15 @@ sealed interface StateTransition<T> {
      * Represents a set operation with a value.
      *
      * @param <T> the type of the state value
-     * @throws NullPointerException if value is null
+     * @param value the non-null state value
      */
     record Set<T>(T value) implements StateTransition<T> {
+        /**
+         * Sets the supplied state value.
+         *
+         * @param value the state value
+         * @throws NullPointerException if value is null
+         */
         public Set {
             Objects.requireNonNull(value, "value must not be null");
         }

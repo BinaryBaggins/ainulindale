@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import io.github.binarybaggins.ainulindale.domain.math.Rational;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class PitchTest {
 
@@ -49,6 +51,25 @@ class PitchTest {
         Pitch pitch = new Pitch(DiatonicStep.C, PitchAlteration.of(1, 2), 4);
 
         assertEquals(PitchAlteration.of(1, 2), pitch.alteration());
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "C,0,0",
+        "D,1,2",
+        "E,2,4",
+        "F,3,5",
+        "G,4,7",
+        "A,5,9",
+        "B,6,11"
+    })
+    void transposesBetweenMiddleCAndEachNaturalStep(DiatonicStep step, int steps, int semitones) {
+        Pitch middleC = pitch(DiatonicStep.C, 0, 4);
+        Pitch natural = pitch(step, 0, 4);
+        PitchInterval interval = PitchInterval.of(steps, Rational.of(semitones));
+
+        assertEquals(natural, middleC.transposedBy(interval));
+        assertEquals(middleC, natural.transposedBy(interval.negated()));
     }
 
     @Test

@@ -1,6 +1,7 @@
 package io.github.binarybaggins.ainulindale.domain.pitch;
 
 import io.github.binarybaggins.ainulindale.domain.math.Rational;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -20,6 +21,17 @@ public record Pitch(DiatonicStep step, PitchAlteration alteration, int octave) {
         Objects.requireNonNull(step, "step must not be null");
         Objects.requireNonNull(alteration, "alteration must not be null");
     }
+
+    // Musical order is independent of the enum declaration order.
+    private static final List<DiatonicStep> OCTAVE_STEPS = List.of(
+        DiatonicStep.C,
+        DiatonicStep.D,
+        DiatonicStep.E,
+        DiatonicStep.F,
+        DiatonicStep.G,
+        DiatonicStep.A,
+        DiatonicStep.B
+    );
 
     /**
      * Chromatic semitone positions of the natural notes C through B, relative to C within one octave. (C=0, D=2, E=4,
@@ -49,18 +61,19 @@ public record Pitch(DiatonicStep step, PitchAlteration alteration, int octave) {
         // Treat the octave and note letter as one continuous diatonic position
         // (7 steps per octave). After applying the interval, floorMod gives the
         // target note letter and floorDiv gives its octave, even for negative steps.
-        long sourceIndex = (long) octave * 7 + step.ordinal();
+        int sourceStepIndex = OCTAVE_STEPS.indexOf(step);
+        long sourceIndex = (long) octave * OCTAVE_STEPS.size() + sourceStepIndex;
         long targetIndex = sourceIndex + interval.diatonicSteps();
 
-        int targetOctave = Math.toIntExact(Math.floorDiv(targetIndex, 7));
-        int targetStepIndex = Math.floorMod(targetIndex, 7);
+        int targetOctave = Math.toIntExact(Math.floorDiv(targetIndex, OCTAVE_STEPS.size()));
+        int targetStepIndex = Math.floorMod(targetIndex, OCTAVE_STEPS.size());
 
         // Determine the target diatonic step after transposition
-        DiatonicStep targetStep = DiatonicStep.values()[targetStepIndex];
+        DiatonicStep targetStep = OCTAVE_STEPS.get(targetStepIndex);
 
         // Calculate the desired sounding pitch in semitones (12 per octave),
         // then derive the target alteration relative to its natural note.
-        Rational sourceChromatic = Rational.of((long) octave * 12 + NATURAL_SEMITONES[step.ordinal()])
+        Rational sourceChromatic = Rational.of((long) octave * 12 + NATURAL_SEMITONES[sourceStepIndex])
             .plus(alteration.value());
         Rational targetChromatic = sourceChromatic.plus(interval.chromaticOffset());
         Rational targetNatural = Rational.of((long) targetOctave * 12 + NATURAL_SEMITONES[targetStepIndex]);
