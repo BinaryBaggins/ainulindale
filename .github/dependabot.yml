@@ -1,12 +1,18 @@
 version: 2
 
 updates:
+  # Maven follows the seven child POMs declared in the root reactor.
   - package-ecosystem: "maven"
     directory: "/"
     schedule:
       interval: "weekly"
 
   - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
