@@ -1,0 +1,93 @@
+name: Upload greenfield quality reports
+description: Publish a separate HTML and XML report for each module with Java sources.
+inputs:
+  kind:
+    description: Report name prefix
+    required: true
+  directory:
+    description: Report directory relative to each module's target directory
+    required: true
+  xml:
+    description: Expected XML file in each report directory
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Check report completeness
+      if: always()
+      shell: bash
+      env:
+        REPORT_DIR: ${{ inputs.directory }}
+        REPORT_XML: ${{ inputs.xml }}
+      run: |
+        status=0
+        for module in foundation domain editing abc midi desktop; do
+          root="ainulindale-$module"
+          if [[ ! -d "$root/src/main/java" ]]; then
+            echo "$module has no production sources (N/A)"
+            continue
+          fi
+          for file in index.html "$REPORT_XML"; do
+            path="$root/target/$REPORT_DIR/$file"
+            if [[ ! -s "$path" ]]; then
+              echo "::error::Missing or empty report file $path"
+              status=1
+            fi
+          done
+        done
+        exit "$status"
+
+    - name: Upload foundation report
+      if: always() && hashFiles('ainulindale-foundation/src/main/java/**/*.java') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.kind }}-foundation-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ainulindale-foundation/target/${{ inputs.directory }}/
+        if-no-files-found: error
+        retention-days: 30
+
+    - name: Upload domain report
+      if: always() && hashFiles('ainulindale-domain/src/main/java/**/*.java') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.kind }}-domain-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ainulindale-domain/target/${{ inputs.directory }}/
+        if-no-files-found: error
+        retention-days: 30
+
+    - name: Upload editing report
+      if: always() && hashFiles('ainulindale-editing/src/main/java/**/*.java') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.kind }}-editing-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ainulindale-editing/target/${{ inputs.directory }}/
+        if-no-files-found: error
+        retention-days: 30
+
+    - name: Upload abc report
+      if: always() && hashFiles('ainulindale-abc/src/main/java/**/*.java') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.kind }}-abc-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ainulindale-abc/target/${{ inputs.directory }}/
+        if-no-files-found: error
+        retention-days: 30
+
+    - name: Upload midi report
+      if: always() && hashFiles('ainulindale-midi/src/main/java/**/*.java') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.kind }}-midi-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ainulindale-midi/target/${{ inputs.directory }}/
+        if-no-files-found: error
+        retention-days: 30
+
+    - name: Upload desktop report
+      if: always() && hashFiles('ainulindale-desktop/src/main/java/**/*.java') != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ inputs.kind }}-desktop-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ainulindale-desktop/target/${{ inputs.directory }}/
+        if-no-files-found: error
+        retention-days: 30

@@ -14,6 +14,10 @@
     <artifactId>ainulindale-domain</artifactId>
     <name>Ainulindalë Domain</name>
 
+    <properties>
+        <testQuality.skip>false</testQuality.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>io.github.binarybaggins</groupId>
@@ -36,6 +40,22 @@
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>@{jacocoArgLine} ${argLine}</argLine>
+                    <failIfNoTests>true</failIfNoTests>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
             </plugin>
         </plugins>
     </build>
