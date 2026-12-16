@@ -124,7 +124,7 @@
                             </importOrder>
                             <eclipse>
                                 <version>4.41</version>
-                                <file>${maven.multiModuleProjectDirectory}/config/formatting/Ainulindale.xml</file>
+                                <file>${project.basedir}/../config/formatting/Ainulindale.xml</file>
                             </eclipse>
                             <trimTrailingWhitespace/>
                             <endWithNewline/>
