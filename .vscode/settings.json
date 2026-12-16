@@ -3,10 +3,15 @@
     "editor.formatOnType": false,
     "editor.formatOnPaste": false,
 
-    "prettier.documentSelectors": ["**/*.java"],
-
+    "java.format.enabled": false,
     "[java]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.formatOnSave": false,
+        "editor.formatOnPaste": false,
+        "editor.formatOnType": false,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "never"
+        },
+        "files.trimTrailingWhitespace": false
     },
     "[xml]": {
         "editor.defaultFormatter": "DotJoshJohnson.xml"
