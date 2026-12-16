@@ -4,8 +4,10 @@ import java.math.BigInteger;
 import java.util.Objects;
 
 /**
- * Represents a rational number with a numerator and a denominator. The rational number is always kept in its reduced form, and the denominator is always positive.
- * Provides methods for arithmetic operations, comparison, and creation of rational numbers.
+ * Represents a rational number with a numerator and a denominator. The rational number is always kept in its reduced
+ * form, and the denominator is always positive. Provides methods for arithmetic operations, comparison, and creation of
+ * rational numbers.
+ *
  * @param numerator
  * @param denominator
  */
@@ -18,6 +20,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Constructs a new rational number with the specified numerator and denominator.
+     *
      * @param numerator the numerator of the rational number
      * @param denominator the denominator of the rational number
      * @throws NullPointerException if the numerator or denominator is null
@@ -48,6 +51,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Creates a new rational number with the specified numerator and denominator.
+     *
      * @param numerator the numerator of the rational number
      * @param denominator the denominator of the rational number
      * @return a new rational number with the specified numerator and denominator
@@ -58,6 +62,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Creates a new rational number with the specified numerator and denominator as long values.
+     *
      * @param numerator the numerator of the rational number as a long value
      * @param denominator the denominator of the rational number as a long value
      * @return a new rational number with the specified numerator and denominator as long values
@@ -68,6 +73,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Creates a new rational number with the specified integer value.
+     *
      * @param integer the integer value to create a rational number from
      * @return a new rational number representing the specified integer value
      */
@@ -83,6 +89,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Returns the result of adding another rational number to this rational number.
+     *
      * @param other the rational number to add
      * @return the result of adding the specified rational number to this rational number
      */
@@ -96,6 +103,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Returns the result of subtracting another rational number from this rational number.
+     *
      * @param other the rational number to subtract
      * @return the result of subtracting the specified rational number from this rational number
      */
@@ -109,6 +117,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Returns the result of multiplying this rational number by another rational number.
+     *
      * @param other the rational number to multiply by
      * @return the result of multiplying this rational number by the specified rational number
      */
@@ -119,6 +128,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Returns the result of dividing this rational number by another rational number.
+     *
      * @param other the rational number to divide by
      * @return the result of dividing this rational number by the specified rational number
      * @throws ArithmeticException if the specified rational number is zero
@@ -134,6 +144,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Returns the negation of this rational number.
+     *
      * @return the negated rational number
      */
     public Rational negated() {
@@ -142,6 +153,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Returns the absolute value of this rational number.
+     *
      * @return the absolute value of this rational number
      */
     public Rational absolute() {
@@ -150,6 +162,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Returns the signum of this rational number.
+     *
      * @return -1 if this rational number is negative, 0 if it is zero, 1 if it is positive
      */
     public int signum() {
@@ -158,6 +171,7 @@ public record Rational(BigInteger numerator, BigInteger denominator) implements 
 
     /**
      * Returns whether this rational number is zero.
+     *
      * @return true if this rational number is zero, false otherwise
      */
     public boolean isZero() {

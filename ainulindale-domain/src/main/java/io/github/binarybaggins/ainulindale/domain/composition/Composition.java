@@ -27,14 +27,14 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Represents the musical aggregate root with a unique identifier and ordered parts.
- * Public mutations of parts, voices, notes, and musical state enter through this class.
+ * Represents the musical aggregate root with a unique identifier and ordered parts. Public mutations of parts, voices,
+ * notes, and musical state enter through this class.
  *
- * <p>State setters establish a value from the given position until the next transition,
- * replacing any transition at that exact position. End operations replace any transition
- * at their position and do not require a previously active value. Meter and key signature
- * inherit from composition to part to voice when no local value is active.
- * Tempo is composition-scoped; instrument assignments are part-local without inheritance.
+ * <p>
+ * State setters establish a value from the given position until the next transition, replacing any transition at that
+ * exact position. End operations replace any transition at their position and do not require a previously active value.
+ * Meter and key signature inherit from composition to part to voice when no local value is active. Tempo is
+ * composition-scoped; instrument assignments are part-local without inheritance.
  */
 public final class Composition {
 
@@ -265,8 +265,8 @@ public final class Composition {
      * Adds a new voice to the specified part within this composition.
      *
      * @param partId the unique identifier of the part to which the voice will be added
-     * @return a result containing the unique identifier of the newly added voice if successful,
-     *         or an error if the part was not found
+     * @return a result containing the unique identifier of the newly added voice if successful, or an error if the part
+     *     was not found
      * @throws NullPointerException if the partId is null
      */
     public Result<VoiceId> addVoice(PartId partId) {
@@ -284,8 +284,8 @@ public final class Composition {
      * @param voiceId the unique identifier of the voice to which the note will be added
      * @param scoreRange the score range of the note
      * @param pitch the pitch of the note
-     * @return a result containing the unique identifier of the newly added note if successful,
-     *         or an error if the voice was not found
+     * @return a result containing the unique identifier of the newly added note if successful, or an error if the voice
+     *     was not found
      * @throws NullPointerException if the voiceId, scoreRange, or pitch is null
      * @throws IllegalArgumentException if the voice is found and scoreRange has zero duration
      */
@@ -305,8 +305,8 @@ public final class Composition {
      * Removes the specified event from this composition.
      *
      * @param eventId the unique identifier of the event to be removed
-     * @return a result indicating success if the event was removed, or an error if the event was not found
-     *         or if the event is part of a tie or a slur
+     * @return a result indicating success if the event was removed, or an error if the event was not found or if the
+     *     event is part of a tie or a slur
      * @throws NullPointerException if the eventId is null
      */
     public Result<Unit> removeEvent(EventId eventId) {
@@ -338,8 +338,8 @@ public final class Composition {
      * Removes the specified voice from this composition.
      *
      * @param voiceId the unique identifier of the voice to be removed
-     * @return a result indicating success if the voice was removed, or an error if the voice was not found
-     *         or if attempting to remove the last remaining voice in a part or if the voice contains tied notes or slurred notes
+     * @return a result indicating success if the voice was removed, or an error if the voice was not found or if
+     *     attempting to remove the last remaining voice in a part or if the voice contains tied notes or slurred notes
      * @throws NullPointerException if the voiceId is null
      */
     public Result<Unit> removeVoice(VoiceId voiceId) {
@@ -376,8 +376,8 @@ public final class Composition {
      * Removes the specified part from this composition.
      *
      * @param partId the unique identifier of the part to be removed
-     * @return a result indicating success if the part was removed, or an error if the part was not found
-     *         or if the part contains tied notes or slurred notes
+     * @return a result indicating success if the part was removed, or an error if the part was not found or if the part
+     *     contains tied notes or slurred notes
      * @throws NullPointerException if the partId is null
      */
     public Result<Unit> removePart(PartId partId) {
@@ -411,10 +411,10 @@ public final class Composition {
      * Moves the specified part to a new index within this composition.
      *
      * @param partId the unique identifier of the part to be moved
-     * @param newIndex the final zero-based index of the part after moving it
-     * (must be between 0 and the number of parts minus one)
-     * @return a result indicating success if the part was moved, or an error
-     * if the part was not found or if the new index is invalid
+     * @param newIndex the final zero-based index of the part after moving it (must be between 0 and the number of parts
+     *     minus one)
+     * @return a result indicating success if the part was moved, or an error if the part was not found or if the new
+     *     index is invalid
      * @throws NullPointerException if the partId is null
      */
     public Result<Unit> movePart(PartId partId, int newIndex) {
@@ -436,10 +436,10 @@ public final class Composition {
      * Moves the specified voice to a new index within its part in this composition.
      *
      * @param voiceId the unique identifier of the voice to be moved
-     * @param newIndex the final zero-based index of the voice after moving it
-     * (must be between 0 and the number of voices in its part minus one)
-     * @return a result indicating success if the voice was moved, or an error
-     * if the voice was not found or if the new index is invalid
+     * @param newIndex the final zero-based index of the voice after moving it (must be between 0 and the number of
+     *     voices in its part minus one)
+     * @return a result indicating success if the voice was moved, or an error if the voice was not found or if the new
+     *     index is invalid
      * @throws NullPointerException if the voiceId is null
      */
     public Result<Unit> moveVoice(VoiceId voiceId, int newIndex) {
@@ -477,14 +477,13 @@ public final class Composition {
     /**
      * Atomically changes the pitches of multiple notes.
      *
-     * <p>All note references and affected Tie pitch invariants are
-     * validated against the proposed final state before mutation.
-     * A rejected operation leaves the composition unchanged.
+     * <p>
+     * All note references and affected Tie pitch invariants are validated against the proposed final state before
+     * mutation. A rejected operation leaves the composition unchanged.
      *
      * @param changes note IDs mapped to their replacement pitches
      * @return success or a semantic domain failure
-     * @throws NullPointerException if the map contains null keys
-     *         or values, or if the map itself is null
+     * @throws NullPointerException if the map contains null keys or values, or if the map itself is null
      */
     public Result<Unit> changeNotePitches(Map<EventId, Pitch> changes) {
         Objects.requireNonNull(changes, "changes must not be null");
@@ -545,9 +544,9 @@ public final class Composition {
      *
      * @param noteId the unique identifier of the note event to be changed
      * @param newRange the new score range for the note
-     * @return a result indicating success if the score range was successfully changed,
-     *         or failure if the note was not found or the change would violate
-     *         the adjacency of an existing tie or the chronological order of an existing slur
+     * @return a result indicating success if the score range was successfully changed, or failure if the note was not
+     *     found or the change would violate the adjacency of an existing tie or the chronological order of an existing
+     *     slur
      * @throws NullPointerException if the noteId or newRange is null
      */
     public Result<Unit> changeNoteRange(EventId noteId, ScoreRange newRange) {
@@ -559,15 +558,9 @@ public final class Composition {
             return Result.failure(CompositionErrors.EVENT_NOT_FOUND);
         }
 
-        boolean participatesInTieAsSource = ties
-            .values()
-            .stream()
-            .anyMatch(tie -> tie.sourceNoteId().equals(noteId));
+        boolean participatesInTieAsSource = ties.values().stream().anyMatch(tie -> tie.sourceNoteId().equals(noteId));
 
-        boolean participatesInTieAsTarget = ties
-            .values()
-            .stream()
-            .anyMatch(tie -> tie.targetNoteId().equals(noteId));
+        boolean participatesInTieAsTarget = ties.values().stream().anyMatch(tie -> tie.targetNoteId().equals(noteId));
 
         NoteLocation noteLocation = location.get();
         ScoreRange currentRange = noteLocation.note().range();
@@ -603,17 +596,16 @@ public final class Composition {
     }
 
     /**
-     * Moves a note from its current voice to another voice within this composition.
-     * Moving to the current voice succeeds without changing the note. Its identity, pitch, and range are preserved.
+     * Moves a note from its current voice to another voice within this composition. Moving to the current voice
+     * succeeds without changing the note. Its identity, pitch, and range are preserved.
      *
      * @param noteId the unique identifier of the note event to be moved
      * @param targetVoiceId the unique identifier of the target voice
-     * @return a result indicating success if the note was successfully moved,
-     *         or failure if the note or target voice was not found, or if the move would violate
-     *         the voice constraint of an existing tie
+     * @return a result indicating success if the note was successfully moved, or failure if the note or target voice
+     *     was not found, or if the move would violate the voice constraint of an existing tie
      * @throws NullPointerException if the noteId or targetVoiceId is null
-     * @throws IllegalStateException if a duplicate event ID is found in the target voice or
-     * if the source note disappears during the transfer
+     * @throws IllegalStateException if a duplicate event ID is found in the target voice or if the source note
+     *     disappears during the transfer
      */
     public Result<Unit> moveNoteToVoice(EventId noteId, VoiceId targetVoiceId) {
         Objects.requireNonNull(noteId, "noteId must not be null");
@@ -651,8 +643,7 @@ public final class Composition {
             return Result.success(Unit.INSTANCE);
         }
 
-        boolean participatesInTie = ties
-            .values()
+        boolean participatesInTie = ties.values()
             .stream()
             .anyMatch(tie -> tie.sourceNoteId().equals(noteId) || tie.targetNoteId().equals(noteId));
 
@@ -673,8 +664,8 @@ public final class Composition {
     }
 
     /**
-     * Establishes a tempo at the specified score position.
-     * Replaces any existing tempo transition at that position.
+     * Establishes a tempo at the specified score position. Replaces any existing tempo transition at that position.
+     *
      * @param position the score position at which to set the tempo
      * @param tempo the tempo to establish at the specified position
      * @throws NullPointerException if position or tempo is null
@@ -687,8 +678,9 @@ public final class Composition {
     }
 
     /**
-     * Explicitly ends the specified tempo state at a score position.
-     * The tempo becomes unspecified until the next value on this timeline.
+     * Explicitly ends the specified tempo state at a score position. The tempo becomes unspecified until the next value
+     * on this timeline.
+     *
      * @param position the score position at which to end the tempo
      * @throws NullPointerException if position is null
      */
@@ -699,8 +691,9 @@ public final class Composition {
     }
 
     /**
-     * Removes the tempo state transition (Set or End) stored exactly at the given position.
-     * Earlier transitions may become effective again.
+     * Removes the tempo state transition (Set or End) stored exactly at the given position. Earlier transitions may
+     * become effective again.
+     *
      * @param position the score position of the tempo state transition to remove
      * @return a Result indicating successful removal, or failure if no transition exists at that position
      * @throws NullPointerException if position is null
@@ -716,10 +709,12 @@ public final class Composition {
     }
 
     /**
-     * Returns the effective tempo at the specified score position.
-     * An empty result means that no quantitative tempo is specified.
+     * Returns the effective tempo at the specified score position. An empty result means that no quantitative tempo is
+     * specified.
+     *
      * @param position the score position at which to query the tempo
-     * @return an Optional containing the effective tempo at the specified score position, or empty if no tempo is specified
+     * @return an Optional containing the effective tempo at the specified score position, or empty if no tempo is
+     *     specified
      * @throws NullPointerException if position is null
      */
     public Optional<Tempo> tempoAt(ScorePosition position) {
@@ -735,6 +730,7 @@ public final class Composition {
 
     /**
      * Sets the meter at the specified score position.
+     *
      * @param position the score position at which to set the meter
      * @param meter the meter to establish at the specified position
      * @throws NullPointerException if position or meter is null
@@ -747,8 +743,9 @@ public final class Composition {
     }
 
     /**
-     * Ends the meter state at the specified score position.
-     * The meter becomes unspecified until the next value on this timeline.
+     * Ends the meter state at the specified score position. The meter becomes unspecified until the next value on this
+     * timeline.
+     *
      * @param position the score position at which to end the meter
      * @throws NullPointerException if position is null
      */
@@ -758,8 +755,9 @@ public final class Composition {
     }
 
     /**
-     * Removes the meter state transition (Set or End) stored exactly at the specified score position.
-     * Earlier transitions may become effective again.
+     * Removes the meter state transition (Set or End) stored exactly at the specified score position. Earlier
+     * transitions may become effective again.
+     *
      * @param position the score position at which to remove the meter state transition
      * @return a Result indicating successful removal, or failure if no transition exists at that position
      * @throws NullPointerException if position is null
@@ -776,6 +774,7 @@ public final class Composition {
 
     /**
      * Retrieves the meter effective at the specified score position.
+     *
      * @param position the score position at which to retrieve the meter
      * @return an Optional containing the composition-level meter, empty if no Set is active at that position
      * @throws NullPointerException if position is null
@@ -793,6 +792,7 @@ public final class Composition {
 
     /**
      * Sets the local meter at the specified score position for the given part.
+     *
      * @param partId the unique identifier of the part
      * @param position the score position at which to set the meter
      * @param meter the meter to establish at the specified position
@@ -813,8 +813,9 @@ public final class Composition {
     }
 
     /**
-     * Ends the local meter state at the specified score position for the given part.
-     * The local override ends; effective queries fall back to parent scopes until the next local value.
+     * Ends the local meter state at the specified score position for the given part. The local override ends; effective
+     * queries fall back to parent scopes until the next local value.
+     *
      * @param partId the unique identifier of the part
      * @param position the score position at which to end the meter
      * @return a Result indicating success, or failure if the part was not found
@@ -833,11 +834,13 @@ public final class Composition {
     }
 
     /**
-     * Removes the local meter state transition (Set or End) stored exactly at the specified score position for the given part.
-     * Earlier transitions may become effective again.
+     * Removes the local meter state transition (Set or End) stored exactly at the specified score position for the
+     * given part. Earlier transitions may become effective again.
+     *
      * @param partId the unique identifier of the part
      * @param position the score position at which to remove the meter state transition
-     * @return a Result indicating successful removal, or failure if the part was not found or no transition exists at that position
+     * @return a Result indicating successful removal, or failure if the part was not found or no transition exists at
+     *     that position
      * @throws NullPointerException if partId or position is null
      */
     public Result<Unit> removeMeterChange(PartId partId, ScorePosition position) {
@@ -856,12 +859,13 @@ public final class Composition {
     }
 
     /**
-     * Retrieves the effective meter at the specified score position for the given part.
-     * If the part has a local meter at the position, it is returned; otherwise, the global meter is returned.
+     * Retrieves the effective meter at the specified score position for the given part. If the part has a local meter
+     * at the position, it is returned; otherwise, the global meter is returned.
+     *
      * @param partId the unique identifier of the part
      * @param position the score position at which to retrieve the effective meter
      * @return a successful Result containing an Optional with the effective meter, empty if no scope specifies one;
-     *         failure if the part was not found
+     *     failure if the part was not found
      * @throws NullPointerException if partId or position is null
      */
     public Result<Optional<Meter>> meterAt(PartId partId, ScorePosition position) {
@@ -870,10 +874,7 @@ public final class Composition {
 
         Optional<Part> part = findPart(partId);
         if (part.isPresent()) {
-            Optional<Meter> effectiveMeter = part
-                .get()
-                .localMeterAt(position)
-                .or(() -> meterAt(position));
+            Optional<Meter> effectiveMeter = part.get().localMeterAt(position).or(() -> meterAt(position));
 
             return Result.success(effectiveMeter);
         }
@@ -904,8 +905,8 @@ public final class Composition {
     }
 
     /**
-     * Ends the local meter state at the specified score position for the given voice.
-     * The local override ends; effective queries fall back to parent scopes until the next local value.
+     * Ends the local meter state at the specified score position for the given voice. The local override ends;
+     * effective queries fall back to parent scopes until the next local value.
      *
      * @param voiceId the unique identifier of the voice
      * @param position the score position at which to end the meter
@@ -925,12 +926,13 @@ public final class Composition {
     }
 
     /**
-     * Removes a local meter state transition (Set or End) stored exactly at the specified score position for the given voice.
-     * Earlier transitions may become effective again.
+     * Removes a local meter state transition (Set or End) stored exactly at the specified score position for the given
+     * voice. Earlier transitions may become effective again.
      *
      * @param voiceId the unique identifier of the voice
      * @param position the score position at which to remove the local meter change
-     * @return a Result indicating successful removal, or failure if the voice was not found or no transition exists at that position
+     * @return a Result indicating successful removal, or failure if the voice was not found or no transition exists at
+     *     that position
      * @throws NullPointerException if voiceId or position is null
      */
     public Result<Unit> removeMeterChange(VoiceId voiceId, ScorePosition position) {
@@ -948,13 +950,13 @@ public final class Composition {
     }
 
     /**
-     * Retrieves the effective meter at the specified score position for the given voice.
-     * Resolution order: voice, part, composition.
+     * Retrieves the effective meter at the specified score position for the given voice. Resolution order: voice, part,
+     * composition.
      *
      * @param voiceId the unique identifier of the voice
      * @param position the score position at which to retrieve the effective meter
      * @return a successful Result containing an Optional with the effective meter, empty if no scope specifies one;
-     *         failure if the voice was not found
+     *     failure if the voice was not found
      * @throws NullPointerException if voiceId or position is null
      */
     public Result<Optional<Meter>> meterAt(VoiceId voiceId, ScorePosition position) {
@@ -965,8 +967,7 @@ public final class Composition {
         if (location.isPresent()) {
             Voice voice = location.get().voice();
             Part part = location.get().part();
-            Optional<Meter> effectiveMeter = voice
-                .localMeterAt(position)
+            Optional<Meter> effectiveMeter = voice.localMeterAt(position)
                 .or(() -> part.localMeterAt(position).or(() -> meterAt(position)));
             return Result.success(effectiveMeter);
         }
@@ -989,8 +990,8 @@ public final class Composition {
     }
 
     /**
-     * Ends the key signature state at the specified score position.
-     * The key signature becomes unspecified until the next value on this timeline.
+     * Ends the key signature state at the specified score position. The key signature becomes unspecified until the
+     * next value on this timeline.
      *
      * @param position the score position at which to end the key signature
      * @throws NullPointerException if position is null
@@ -1002,8 +1003,8 @@ public final class Composition {
     }
 
     /**
-     * Removes the key signature state transition (Set or End) stored exactly at the specified score position.
-     * Earlier transitions may become effective again.
+     * Removes the key signature state transition (Set or End) stored exactly at the specified score position. Earlier
+     * transitions may become effective again.
      *
      * @param position the score position at which to remove the key signature state transition
      * @return a Result indicating successful removal, or failure if no transition exists at that position
@@ -1060,8 +1061,8 @@ public final class Composition {
     }
 
     /**
-     * Ends the key signature state at the specified score position for the given part.
-     * The local override ends; effective queries fall back to parent scopes until the next local value.
+     * Ends the key signature state at the specified score position for the given part. The local override ends;
+     * effective queries fall back to parent scopes until the next local value.
      *
      * @param partId the ID of the part for which to end the key signature
      * @param position the score position at which to end the key signature
@@ -1081,12 +1082,13 @@ public final class Composition {
     }
 
     /**
-     * Removes the key signature state transition (Set or End) stored exactly at the specified score position for the given part.
-     * Earlier transitions may become effective again.
+     * Removes the key signature state transition (Set or End) stored exactly at the specified score position for the
+     * given part. Earlier transitions may become effective again.
      *
      * @param partId the ID of the part for which to remove the key signature
      * @param position the score position at which to remove the key signature state transition
-     * @return a Result indicating successful removal, or failure if the part was not found or no transition exists at that position
+     * @return a Result indicating successful removal, or failure if the part was not found or no transition exists at
+     *     that position
      * @throws NullPointerException if partId or position is null
      */
     public Result<Unit> removeKeySignatureChange(PartId partId, ScorePosition position) {
@@ -1104,13 +1106,13 @@ public final class Composition {
     }
 
     /**
-     * Retrieves the key signature effective at the specified score position for the given part.
-     * Resolution order: part, composition.
+     * Retrieves the key signature effective at the specified score position for the given part. Resolution order: part,
+     * composition.
      *
      * @param partId the ID of the part for which to retrieve the key signature
      * @param position the score position at which to retrieve the key signature
-     * @return a successful Result containing an Optional with the effective key signature, empty if no scope specifies one;
-     *         failure if the part was not found
+     * @return a successful Result containing an Optional with the effective key signature, empty if no scope specifies
+     *     one; failure if the part was not found
      * @throws NullPointerException if partId or position is null
      */
     public Result<Optional<KeySignature>> keySignatureAt(PartId partId, ScorePosition position) {
@@ -1119,8 +1121,7 @@ public final class Composition {
 
         Optional<Part> part = findPart(partId);
         if (part.isPresent()) {
-            Optional<KeySignature> effective = part
-                .get()
+            Optional<KeySignature> effective = part.get()
                 .localKeySignatureAt(position)
                 .or(() -> keySignatureAt(position));
 
@@ -1153,8 +1154,8 @@ public final class Composition {
     }
 
     /**
-     * Ends the local key signature state at the specified score position for the given voice.
-     * The local override ends; effective queries fall back to parent scopes until the next local value.
+     * Ends the local key signature state at the specified score position for the given voice. The local override ends;
+     * effective queries fall back to parent scopes until the next local value.
      *
      * @param voiceId the unique identifier of the voice
      * @param position the score position at which to end the key signature
@@ -1179,7 +1180,8 @@ public final class Composition {
      *
      * @param voiceId the unique identifier of the voice
      * @param position the score position at which to remove the key signature state transition
-     * @return a Result indicating successful removal, or failure if the voice was not found or no transition exists at that position
+     * @return a Result indicating successful removal, or failure if the voice was not found or no transition exists at
+     *     that position
      * @throws NullPointerException if voiceId or position is null
      */
     public Result<Unit> removeKeySignatureChange(VoiceId voiceId, ScorePosition position) {
@@ -1198,13 +1200,13 @@ public final class Composition {
     }
 
     /**
-     * Retrieves the effective key signature at the specified score position for the given voice.
-     * Resolution order: voice, part, composition.
+     * Retrieves the effective key signature at the specified score position for the given voice. Resolution order:
+     * voice, part, composition.
      *
      * @param voiceId the unique identifier of the voice
      * @param position the score position at which to retrieve the key signature
-     * @return a successful Result containing an Optional with the effective key signature, empty if no scope specifies one;
-     *         failure if the voice was not found
+     * @return a successful Result containing an Optional with the effective key signature, empty if no scope specifies
+     *     one; failure if the voice was not found
      * @throws NullPointerException if voiceId or position is null
      */
     public Result<Optional<KeySignature>> keySignatureAt(VoiceId voiceId, ScorePosition position) {
@@ -1215,8 +1217,7 @@ public final class Composition {
         if (location.isPresent()) {
             Voice voice = location.get().voice();
             Part part = location.get().part();
-            Optional<KeySignature> effective = voice
-                .localKeySignatureAt(position)
+            Optional<KeySignature> effective = voice.localKeySignatureAt(position)
                 .or(() -> part.localKeySignatureAt(position).or(() -> keySignatureAt(position)));
             return Result.success(effective);
         }
@@ -1250,8 +1251,8 @@ public final class Composition {
     }
 
     /**
-     * Ends the instrument assignment for the specified part at the given score position.
-     * The part remains unassigned until the next assignment; there is no inherited fallback.
+     * Ends the instrument assignment for the specified part at the given score position. The part remains unassigned
+     * until the next assignment; there is no inherited fallback.
      *
      * @param partId the unique identifier of the part
      * @param position the score position at which to end the instrument assignment
@@ -1271,12 +1272,13 @@ public final class Composition {
     }
 
     /**
-     * Removes the instrument assignment state transition (Set or End) for the specified part at the given score position.
-     * Removes only the transition at this exact position, potentially revealing an earlier state.
+     * Removes the instrument assignment state transition (Set or End) for the specified part at the given score
+     * position. Removes only the transition at this exact position, potentially revealing an earlier state.
      *
      * @param partId the unique identifier of the part
      * @param position the score position at which to remove the instrument assignment state transition
-     * @return a Result indicating successful removal, or failure if the part was not found or no transition exists at that position
+     * @return a Result indicating successful removal, or failure if the part was not found or no transition exists at
+     *     that position
      * @throws NullPointerException if partId or position is null
      */
     public Result<Unit> removeInstrumentAssignmentChange(PartId partId, ScorePosition position) {
@@ -1298,8 +1300,8 @@ public final class Composition {
      *
      * @param partId the unique identifier of the part
      * @param position the score position at which to retrieve the instrument assignment
-     * @return a successful Result containing an Optional with the assignment, empty if the part is unassigned;
-     *         failure if the part was not found
+     * @return a successful Result containing an Optional with the assignment, empty if the part is unassigned; failure
+     *     if the part was not found
      * @throws NullPointerException if partId or position is null
      */
     public Result<Optional<InstrumentAssignment>> instrumentAssignmentAt(PartId partId, ScorePosition position) {
@@ -1319,11 +1321,9 @@ public final class Composition {
      *
      * @param sourceId the unique identifier of the source note
      * @param targetId the unique identifier of the target note
-     * @return a successful Result containing the relation ID of the created tie;
-     *          failure if a note is not found, the notes are identical,
-     *          belong to different voices, have mismatched pitches, are not
-     *          adjacent, or the source already has an outgoing tie or the
-     *          target already has an incoming tie
+     * @return a successful Result containing the relation ID of the created tie; failure if a note is not found, the
+     *     notes are identical, belong to different voices, have mismatched pitches, are not adjacent, or the source
+     *     already has an outgoing tie or the target already has an incoming tie
      * @throws NullPointerException if sourceId or targetId is null
      */
     public Result<RelationId> addTie(EventId sourceId, EventId targetId) {
@@ -1356,21 +1356,11 @@ public final class Composition {
             return Result.failure(CompositionErrors.TIE_NOTES_NOT_ADJACENT);
         }
 
-        if (
-            ties
-                .values()
-                .stream()
-                .anyMatch(t -> t.sourceNoteId().equals(sourceId))
-        ) {
+        if (ties.values().stream().anyMatch(t -> t.sourceNoteId().equals(sourceId))) {
             return Result.failure(CompositionErrors.TIE_SOURCE_ALREADY_HAS_OUTGOING_TIE);
         }
 
-        if (
-            ties
-                .values()
-                .stream()
-                .anyMatch(t -> t.targetNoteId().equals(targetId))
-        ) {
+        if (ties.values().stream().anyMatch(t -> t.targetNoteId().equals(targetId))) {
             return Result.failure(CompositionErrors.TIE_TARGET_ALREADY_HAS_INCOMING_TIE);
         }
 
@@ -1397,14 +1387,13 @@ public final class Composition {
     /**
      * Adds a slur between two distinct notes in chronological order.
      *
-     * <p>The notes may have different pitches, need not be adjacent,
-     * and may belong to different voices.
+     * <p>
+     * The notes may have different pitches, need not be adjacent, and may belong to different voices.
      *
      * @param startNoteId the unique identifier of the start note
      * @param endNoteId the unique identifier of the end note
-     * @return a successful Result containing the relation ID of the created slur;
-     *         failure if either note is missing, the notes are identical,
-     *         or the start note does not precede the end note
+     * @return a successful Result containing the relation ID of the created slur; failure if either note is missing,
+     *     the notes are identical, or the start note does not precede the end note
      * @throws NullPointerException if either argument is null
      */
     public Result<RelationId> addSlur(EventId startNoteId, EventId endNoteId) {

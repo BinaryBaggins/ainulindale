@@ -5,8 +5,8 @@ import io.github.binarybaggins.ainulindale.domain.identity.RelationId;
 import java.util.Objects;
 
 /**
- * Represents a tie between two notes, identified by their event IDs.
- * Ensures that the source and target notes are different.
+ * Represents a tie between two notes, identified by their event IDs. Ensures that the source and target notes are
+ * different.
  */
 public final class Tie {
 

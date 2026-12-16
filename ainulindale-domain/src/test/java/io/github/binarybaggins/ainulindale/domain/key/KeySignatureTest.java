@@ -113,8 +113,9 @@ class KeySignatureTest {
 
     @Test
     void rejectsNullStepInMap() {
-        assertThrows(NullPointerException.class, () ->
-            KeySignature.of(java.util.Collections.singletonMap(null, PitchAlteration.of(1)))
+        assertThrows(
+            NullPointerException.class,
+            () -> KeySignature.of(java.util.Collections.singletonMap(null, PitchAlteration.of(1)))
         );
     }
 

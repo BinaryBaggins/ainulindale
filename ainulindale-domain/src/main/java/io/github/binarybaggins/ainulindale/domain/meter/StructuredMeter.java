@@ -11,6 +11,7 @@ import java.util.Objects;
 public record StructuredMeter(List<MeterComponent> components) implements Meter {
     /**
      * Constructs a structured meter with the given list of meter components.
+     *
      * @param components the list of meter components
      * @throws NullPointerException if components is null
      * @throws IllegalArgumentException if components is empty or contains null elements

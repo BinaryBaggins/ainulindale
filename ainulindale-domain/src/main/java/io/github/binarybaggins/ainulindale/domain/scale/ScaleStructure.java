@@ -5,11 +5,10 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Represents an immutable, ordered scale structure relative to
- * a tonal center.
+ * Represents an immutable, ordered scale structure relative to a tonal center.
  *
- * <p>The structure describes exactly one ascending octave period,
- * including the root and excluding its octave repetition.
+ * <p>
+ * The structure describes exactly one ascending octave period, including the root and excluding its octave repetition.
  *
  * @param degrees the ordered scale degrees
  */
@@ -20,8 +19,7 @@ public record ScaleStructure(List<ScaleDegree> degrees) {
      * Constructs a scale structure.
      *
      * @throws NullPointerException if degrees or an element is null
-     * @throws IllegalArgumentException if the structure violates
-     *         its ordering, root, or octave-period invariants
+     * @throws IllegalArgumentException if the structure violates its ordering, root, or octave-period invariants
      */
     public ScaleStructure {
         Objects.requireNonNull(degrees, "degrees must not be null");

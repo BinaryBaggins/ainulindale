@@ -45,7 +45,11 @@ class CompositionPartTest {
     }
 
     @ParameterizedTest(name = "remove part at index {0}")
-    @CsvSource({ "0, 1, 2", "1, 0, 2", "2, 0, 1" })
+    @CsvSource({
+        "0, 1, 2",
+        "1, 0, 2",
+        "2, 0, 1"
+    })
     void removePartPreservesRemainingPartOrder(int removed, int expectedFirst, int expectedSecond) {
         Composition composition = Composition.create();
         PartId firstPartId = composition.addPart();
@@ -91,7 +95,10 @@ class CompositionPartTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = { -1, 3 })
+    @ValueSource(ints = {
+        -1,
+        3
+    })
     void movePartReturnsFailureForInvalidIndex(int index) {
         Composition composition = Composition.create();
         PartId partId = composition.addPart();
@@ -104,7 +111,11 @@ class CompositionPartTest {
     }
 
     @ParameterizedTest(name = "move from {0} to {1}")
-    @CsvSource({ "2, 0, 2, 0, 1", "0, 2, 1, 2, 0", "1, 1, 0, 1, 2" })
+    @CsvSource({
+        "2, 0, 2, 0, 1",
+        "0, 2, 1, 2, 0",
+        "1, 1, 0, 1, 2"
+    })
     void movePartPreservesOrder(int fromIndex, int toIndex, int expectedFirst, int expectedSecond, int expectedThird) {
         Composition composition = Composition.create();
         PartId firstPartId = composition.addPart();
@@ -300,8 +311,9 @@ class CompositionPartTest {
         Composition composition = Composition.create();
         PartId partId = composition.addPart();
 
-        assertThrows(NullPointerException.class, () ->
-            composition.setMeter((PartId) null, ScorePosition.ZERO, meter(4, 4))
+        assertThrows(
+            NullPointerException.class,
+            () -> composition.setMeter((PartId) null, ScorePosition.ZERO, meter(4, 4))
         );
         assertThrows(NullPointerException.class, () -> composition.setMeter(partId, null, meter(4, 4)));
         assertThrows(NullPointerException.class, () -> composition.setMeter(partId, ScorePosition.ZERO, null));
@@ -524,15 +536,17 @@ class CompositionPartTest {
         PartId partId = composition.addPart();
         KeySignature signature = KeySignature.of(Map.of());
 
-        assertThrows(NullPointerException.class, () ->
-            composition.setKeySignature((PartId) null, ScorePosition.ZERO, signature)
+        assertThrows(
+            NullPointerException.class,
+            () -> composition.setKeySignature((PartId) null, ScorePosition.ZERO, signature)
         );
         assertThrows(NullPointerException.class, () -> composition.setKeySignature(partId, null, signature));
         assertThrows(NullPointerException.class, () -> composition.setKeySignature(partId, ScorePosition.ZERO, null));
         assertThrows(NullPointerException.class, () -> composition.endKeySignature((PartId) null, ScorePosition.ZERO));
         assertThrows(NullPointerException.class, () -> composition.endKeySignature(partId, null));
-        assertThrows(NullPointerException.class, () ->
-            composition.removeKeySignatureChange((PartId) null, ScorePosition.ZERO)
+        assertThrows(
+            NullPointerException.class,
+            () -> composition.removeKeySignatureChange((PartId) null, ScorePosition.ZERO)
         );
         assertThrows(NullPointerException.class, () -> composition.removeKeySignatureChange(partId, null));
         assertThrows(NullPointerException.class, () -> composition.keySignatureAt((PartId) null, ScorePosition.ZERO));

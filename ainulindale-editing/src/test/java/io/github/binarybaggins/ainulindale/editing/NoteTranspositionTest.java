@@ -165,8 +165,9 @@ class NoteTranspositionTest {
         selected.add(EventId.create());
         selected.add(null);
 
-        assertThrows(NullPointerException.class, () ->
-            NoteTransposition.transpose(composition, selected, MAJOR_SECOND)
+        assertThrows(
+            NullPointerException.class,
+            () -> NoteTransposition.transpose(composition, selected, MAJOR_SECOND)
         );
     }
 
@@ -256,8 +257,9 @@ class NoteTranspositionTest {
 
         PitchInterval octaveUp = PitchInterval.of(7, Rational.of(12));
 
-        assertThrows(ArithmeticException.class, () ->
-            NoteTransposition.transpose(composition, Set.of(noteId), octaveUp)
+        assertThrows(
+            ArithmeticException.class,
+            () -> NoteTransposition.transpose(composition, Set.of(noteId), octaveUp)
         );
 
         assertEquals(highestOctave, pitchOf(voice, noteId));
@@ -275,8 +277,9 @@ class NoteTranspositionTest {
 
         PitchInterval octaveUp = PitchInterval.of(7, Rational.of(12));
 
-        assertThrows(ArithmeticException.class, () ->
-            NoteTransposition.transpose(composition, Set.of(normal, overflowing), octaveUp)
+        assertThrows(
+            ArithmeticException.class,
+            () -> NoteTransposition.transpose(composition, Set.of(normal, overflowing), octaveUp)
         );
 
         assertEquals(C4, pitchOf(voice, normal));
@@ -302,8 +305,7 @@ class NoteTranspositionTest {
     }
 
     private static Pitch pitchOf(Voice voice, EventId eventId) {
-        return voice
-            .events()
+        return voice.events()
             .stream()
             .filter(event -> event.id().equals(eventId))
             .map(event -> ((NoteEvent) event).pitch())

@@ -4,8 +4,8 @@ import io.github.binarybaggins.ainulindale.domain.math.Rational;
 import java.util.Objects;
 
 /**
- * Represents a musical offset as a rational number.
- * Provides methods for arithmetic operations and comparison of musical offsets.
+ * Represents a musical offset as a rational number. Provides methods for arithmetic operations and comparison of
+ * musical offsets.
  */
 public record MusicalOffset(Rational value) implements Comparable<MusicalOffset> {
     public static final MusicalOffset ZERO = new MusicalOffset(Rational.ZERO);
@@ -65,6 +65,7 @@ public record MusicalOffset(Rational value) implements Comparable<MusicalOffset>
 
     /**
      * Negates this musical offset.
+     *
      * @return a new musical offset representing the negation
      */
     public MusicalOffset negated() {

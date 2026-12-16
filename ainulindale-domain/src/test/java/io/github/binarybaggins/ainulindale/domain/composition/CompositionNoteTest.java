@@ -137,18 +137,8 @@ class CompositionNoteTest {
         assertInstanceOf(Success.class, composition.removeEvent(eventId1));
         Voice voice = composition.parts().getFirst().voices().getFirst();
         assertEquals(1, voice.events().size());
-        assertTrue(
-            voice
-                .events()
-                .stream()
-                .anyMatch(event -> event.id().equals(eventId2))
-        );
-        assertFalse(
-            voice
-                .events()
-                .stream()
-                .anyMatch(event -> event.id().equals(eventId1))
-        );
+        assertTrue(voice.events().stream().anyMatch(event -> event.id().equals(eventId2)));
+        assertFalse(voice.events().stream().anyMatch(event -> event.id().equals(eventId1)));
     }
 
     @Test

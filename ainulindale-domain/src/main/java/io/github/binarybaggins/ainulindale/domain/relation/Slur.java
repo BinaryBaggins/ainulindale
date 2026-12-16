@@ -6,8 +6,8 @@ import io.github.binarybaggins.ainulindale.domain.identity.RelationId;
 import java.util.Objects;
 
 /**
- * Represents a slur between two notes, identified by their event IDs.
- * Ensures that the start and end notes are different.
+ * Represents a slur between two notes, identified by their event IDs. Ensures that the start and end notes are
+ * different.
  */
 public final class Slur {
 

@@ -4,8 +4,8 @@ import io.github.binarybaggins.ainulindale.domain.math.Rational;
 import java.util.Objects;
 
 /**
- * Represents a structural musical pitch defined by a diatonic step,
- * a pitch alteration, and a scientific pitch notation octave.
+ * Represents a structural musical pitch defined by a diatonic step, a pitch alteration, and a scientific pitch notation
+ * octave.
  */
 public record Pitch(DiatonicStep step, PitchAlteration alteration, int octave) {
     /**
@@ -22,10 +22,18 @@ public record Pitch(DiatonicStep step, PitchAlteration alteration, int octave) {
     }
 
     /**
-     * Chromatic semitone positions of the natural notes C through B,
-     * relative to C within one octave. (C=0, D=2, E=4, F=5, G=7, A=9, B=11)
+     * Chromatic semitone positions of the natural notes C through B, relative to C within one octave. (C=0, D=2, E=4,
+     * F=5, G=7, A=9, B=11)
      */
-    private static final int[] NATURAL_SEMITONES = { 0, 2, 4, 5, 7, 9, 11 };
+    private static final int[] NATURAL_SEMITONES = {
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11
+    };
 
     /**
      * Returns this pitch transposed by the specified interval.
@@ -33,8 +41,7 @@ public record Pitch(DiatonicStep step, PitchAlteration alteration, int octave) {
      * @param interval the interval to apply
      * @return the resulting structural pitch
      * @throws NullPointerException if interval is null
-     * @throws ArithmeticException if the target octave exceeds
-     *         the supported integer range
+     * @throws ArithmeticException if the target octave exceeds the supported integer range
      */
     public Pitch transposedBy(PitchInterval interval) {
         Objects.requireNonNull(interval, "interval must not be null");
@@ -53,9 +60,8 @@ public record Pitch(DiatonicStep step, PitchAlteration alteration, int octave) {
 
         // Calculate the desired sounding pitch in semitones (12 per octave),
         // then derive the target alteration relative to its natural note.
-        Rational sourceChromatic = Rational.of((long) octave * 12 + NATURAL_SEMITONES[step.ordinal()]).plus(
-            alteration.value()
-        );
+        Rational sourceChromatic = Rational.of((long) octave * 12 + NATURAL_SEMITONES[step.ordinal()])
+            .plus(alteration.value());
         Rational targetChromatic = sourceChromatic.plus(interval.chromaticOffset());
         Rational targetNatural = Rational.of((long) targetOctave * 12 + NATURAL_SEMITONES[targetStepIndex]);
 

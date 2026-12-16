@@ -4,9 +4,8 @@ import io.github.binarybaggins.ainulindale.domain.math.Rational;
 import java.util.Objects;
 
 /**
- * Represents a directed musical interval using diatonic
- * displacement and chromatic displacement in abstract
- * semitone units.
+ * Represents a directed musical interval using diatonic displacement and chromatic displacement in abstract semitone
+ * units.
  *
  * @param diatonicSteps the signed diatonic displacement
  * @param chromaticOffset the signed chromatic displacement

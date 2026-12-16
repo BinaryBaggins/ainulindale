@@ -9,7 +9,8 @@ import java.util.Optional;
 import java.util.TreeMap;
 
 /**
- * Represents a timeline of state transitions, allowing states to be set, ended, and queried at specific score positions.
+ * Represents a timeline of state transitions, allowing states to be set, ended, and queried at specific score
+ * positions.
  *
  * @param <T> the type of the state value
  */

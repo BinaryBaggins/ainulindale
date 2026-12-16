@@ -32,9 +32,8 @@ public final class KeySignature {
     }
 
     /**
-     * Creates a new KeySignature with the specified alterations.
-     * Alterations are normalized ensuring all diatonic steps have a defined pitch alteration,
-     * defaulting to NATURAL if not specified.
+     * Creates a new KeySignature with the specified alterations. Alterations are normalized ensuring all diatonic steps
+     * have a defined pitch alteration, defaulting to NATURAL if not specified.
      *
      * @param alterations the map of diatonic steps to pitch alterations
      * @return a new KeySignature instance
@@ -45,8 +44,8 @@ public final class KeySignature {
     }
 
     /**
-     * Returns the pitch alteration for the specified diatonic step.
-     * This will always return a non-null value, as all steps are normalized to have a defined alteration.
+     * Returns the pitch alteration for the specified diatonic step. This will always return a non-null value, as all
+     * steps are normalized to have a defined alteration.
      *
      * @param step the diatonic step
      * @return the pitch alteration for the step

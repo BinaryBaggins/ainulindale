@@ -4,8 +4,8 @@ import io.github.binarybaggins.ainulindale.domain.math.Rational;
 import java.util.Objects;
 
 /**
- * Represents a musical duration as a <code>non-negative</code> rational number.
- * Provides methods for arithmetic operations and comparison of musical durations.
+ * Represents a musical duration as a <code>non-negative</code> rational number. Provides methods for arithmetic
+ * operations and comparison of musical durations.
  */
 public record MusicalDuration(Rational value) implements Comparable<MusicalDuration> {
     public static final MusicalDuration ZERO = new MusicalDuration(Rational.ZERO);

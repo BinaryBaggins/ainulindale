@@ -4,8 +4,8 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Represents a unique identifier for a composition.
- * Encapsulates a UUID value and provides methods for creation and validation.
+ * Represents a unique identifier for a composition. Encapsulates a UUID value and provides methods for creation and
+ * validation.
  */
 public record CompositionId(UUID value) {
     /**
@@ -20,6 +20,7 @@ public record CompositionId(UUID value) {
 
     /**
      * Creates a new composition ID with the specified UUID value.
+     *
      * @param value the UUID value of the composition ID
      * @return the newly created composition ID
      */
@@ -29,6 +30,7 @@ public record CompositionId(UUID value) {
 
     /**
      * Creates a new composition ID with a randomly generated UUID value.
+     *
      * @return the newly created composition ID
      */
     public static CompositionId create() {

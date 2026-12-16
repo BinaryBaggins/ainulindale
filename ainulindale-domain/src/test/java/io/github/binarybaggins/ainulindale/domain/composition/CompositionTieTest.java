@@ -202,26 +202,20 @@ class CompositionTieTest {
         assertEquals(2, composition.ties().size());
 
         assertTrue(
-            composition
-                .ties()
+            composition.ties()
                 .stream()
                 .anyMatch(
-                    tie ->
-                        tie.id().equals(firstId) &&
-                        tie.sourceNoteId().equals(first) &&
-                        tie.targetNoteId().equals(middle)
+                    tie -> tie.id().equals(firstId) && tie.sourceNoteId().equals(first) && tie.targetNoteId()
+                        .equals(middle)
                 )
         );
 
         assertTrue(
-            composition
-                .ties()
+            composition.ties()
                 .stream()
                 .anyMatch(
-                    tie ->
-                        tie.id().equals(secondId) &&
-                        tie.sourceNoteId().equals(middle) &&
-                        tie.targetNoteId().equals(last)
+                    tie -> tie.id().equals(secondId) && tie.sourceNoteId().equals(middle) && tie.targetNoteId()
+                        .equals(last)
                 )
         );
     }
@@ -297,12 +291,7 @@ class CompositionTieTest {
         Voice voice = composition.parts().getFirst().voices().getFirst();
 
         assertEquals(2, voice.events().size());
-        assertTrue(
-            voice
-                .events()
-                .stream()
-                .anyMatch(e -> e.id().equals(source))
-        );
+        assertTrue(voice.events().stream().anyMatch(e -> e.id().equals(source)));
         assertEquals(1, composition.ties().size());
     }
 
@@ -361,18 +350,8 @@ class CompositionTieTest {
         Voice destinationVoice = composition.parts().getFirst().voices().get(1);
 
         assertEquals(2, originalVoice.events().size());
-        assertTrue(
-            originalVoice
-                .events()
-                .stream()
-                .anyMatch(e -> e.id().equals(source))
-        );
-        assertTrue(
-            originalVoice
-                .events()
-                .stream()
-                .anyMatch(e -> e.id().equals(target))
-        );
+        assertTrue(originalVoice.events().stream().anyMatch(e -> e.id().equals(source)));
+        assertTrue(originalVoice.events().stream().anyMatch(e -> e.id().equals(target)));
         assertTrue(destinationVoice.events().isEmpty());
         assertEquals(1, composition.ties().size());
     }
