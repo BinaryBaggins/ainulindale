@@ -8,8 +8,8 @@ import java.util.Objects;
  * form, and the denominator is always positive. Provides methods for arithmetic operations, comparison, and creation of
  * rational numbers.
  *
- * @param numerator
- * @param denominator
+ * @param numerator the signed numerator of the reduced fraction
+ * @param denominator the positive denominator of the reduced fraction
  */
 public record Rational(BigInteger numerator, BigInteger denominator) implements Comparable<Rational> {
     public static final Rational ZERO = new Rational(BigInteger.ZERO, BigInteger.ONE);
