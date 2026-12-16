@@ -14,6 +14,12 @@
     <artifactId>ainulindale-legacy</artifactId>
     <name>Ainulindalë Legacy</name>
 
+    <!-- Direct CLI goals can run even without lifecycle bindings. -->
+    <properties>
+        <spotless.skip>true</spotless.skip>
+        <spotbugs.skip>true</spotbugs.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>io.github.binarybaggins</groupId>
@@ -29,6 +35,12 @@
 
     <build>
         <plugins>
+            <!-- The default compiler lifecycle also inherits pluginManagement. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration combine.self="override"/>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>

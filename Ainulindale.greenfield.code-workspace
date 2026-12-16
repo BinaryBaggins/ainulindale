@@ -1,0 +1,45 @@
+{
+    "folders": [
+        {
+            "path": "ainulindale-foundation"
+        },
+        {
+            "path": "ainulindale-domain"
+        },
+        {
+            "path": "ainulindale-editing"
+        },
+        {
+            "path": "ainulindale-abc"
+        },
+        {
+            "path": "ainulindale-midi"
+        },
+        {
+            "path": "ainulindale-desktop"
+        }
+    ],
+    "settings": {
+        "java.format.settings.url": "../config/formatting/Ainulindale.xml",
+        "java.format.settings.profile": "Ainulindale",
+        "java.format.enabled": true,
+        "editor.formatOnSave": false,
+        "editor.formatOnPaste": false,
+        "editor.formatOnType": false,
+        "[java]": {
+            "editor.defaultFormatter": "redhat.java",
+            "editor.insertSpaces": true,
+            "editor.tabSize": 4,
+            "files.trimTrailingWhitespace": true,
+            "files.insertFinalNewline": true,
+            "files.eol": "\n"
+        },
+        "java.import.exclusions": [
+            "**/node_modules/**",
+            "**/.metadata/**",
+            "**/archetype-resources/**",
+            "**/META-INF/maven/**",
+            "**/ainulindale-legacy/**"
+        ]
+    }
+}

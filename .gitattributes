@@ -1,0 +1,7 @@
+ainulindale-foundation/src/**/*.java text eol=lf
+ainulindale-domain/src/**/*.java text eol=lf
+ainulindale-editing/src/**/*.java text eol=lf
+ainulindale-abc/src/**/*.java text eol=lf
+ainulindale-midi/src/**/*.java text eol=lf
+ainulindale-desktop/src/**/*.java text eol=lf
+config/formatting/Ainulindale.xml text eol=lf
