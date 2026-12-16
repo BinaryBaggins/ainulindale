@@ -7,8 +7,7 @@ import java.util.Objects;
  * Represents a scale degree relative to a tonal center.
  *
  * @param diatonicOffset the nonnegative diatonic displacement
- * @param chromaticOffset the chromatic displacement in
- *                        abstract semitone units
+ * @param chromaticOffset the chromatic displacement in abstract semitone units
  */
 public record ScaleDegree(int diatonicOffset, Rational chromaticOffset) {
     /**

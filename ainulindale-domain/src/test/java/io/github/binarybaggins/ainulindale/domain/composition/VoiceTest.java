@@ -273,8 +273,9 @@ class VoiceTest {
     void keySignatureOperationsRejectNullArguments() {
         Voice voice = Voice.create();
 
-        assertThrows(NullPointerException.class, () ->
-            voice.setKeySignature(null, signature(DiatonicStep.F, PitchAlteration.of(1)))
+        assertThrows(
+            NullPointerException.class,
+            () -> voice.setKeySignature(null, signature(DiatonicStep.F, PitchAlteration.of(1)))
         );
         assertThrows(NullPointerException.class, () -> voice.setKeySignature(ScorePosition.ZERO, null));
         assertThrows(NullPointerException.class, () -> voice.endKeySignature(null));

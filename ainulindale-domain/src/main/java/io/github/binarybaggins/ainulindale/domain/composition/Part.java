@@ -134,7 +134,8 @@ public final class Part {
      * @param newIndex the final zero-based index of the voice after moving it
      * @throws NullPointerException if the voiceId is null
      * @throws IllegalArgumentException if the voice with the specified ID is not found
-     * @throws IndexOutOfBoundsException if the new index is out of range (less than 0 or greater than the number of voices minus one)
+     * @throws IndexOutOfBoundsException if the new index is out of range (less than 0 or greater than the number of
+     *     voices minus one)
      */
     void moveVoice(VoiceId voiceId, int newIndex) {
         Objects.requireNonNull(voiceId, "voiceId must not be null");
@@ -153,8 +154,8 @@ public final class Part {
     }
 
     /**
-     * Sets the meter from the specified score position until the next transition,
-     * replacing any transition at that position within this part.
+     * Sets the meter from the specified score position until the next transition, replacing any transition at that
+     * position within this part.
      *
      * @param position the score position at which to set the meter
      * @param meter the meter to establish at the specified position
@@ -168,8 +169,8 @@ public final class Part {
     }
 
     /**
-     * Ends the meter at the specified score position within this part.
-     * The local override ends; effective queries fall back to parent scopes until the next local value.
+     * Ends the meter at the specified score position within this part. The local override ends; effective queries fall
+     * back to parent scopes until the next local value.
      *
      * @param position the score position at which to end the meter
      * @throws NullPointerException if position is null
@@ -180,8 +181,8 @@ public final class Part {
     }
 
     /**
-     * Removes the meter state transition (Set or End) at the specified score position within this part.
-     * Removes only the transition at this exact position, potentially revealing an earlier state.
+     * Removes the meter state transition (Set or End) at the specified score position within this part. Removes only
+     * the transition at this exact position, potentially revealing an earlier state.
      *
      * @param position the score position at which to remove the meter state transition
      * @return true if a meter state transition was removed, false otherwise
@@ -196,8 +197,8 @@ public final class Part {
      * Retrieves the local meter at the specified score position within this part.
      *
      * @param position the score position at which to retrieve the local meter
-     * @return an Optional containing the local meter, empty if no Set is active at that position;
-     *         does not resolve inherited state
+     * @return an Optional containing the local meter, empty if no Set is active at that position; does not resolve
+     *     inherited state
      * @throws NullPointerException if position is null
      */
     Optional<Meter> localMeterAt(ScorePosition position) {
@@ -211,8 +212,8 @@ public final class Part {
     }
 
     /**
-     * Sets the key signature from the specified score position until the next transition,
-     * replacing any transition at that position within this part.
+     * Sets the key signature from the specified score position until the next transition, replacing any transition at
+     * that position within this part.
      *
      * @param position the score position at which to set the key signature
      * @param keySignature the key signature to set
@@ -226,8 +227,8 @@ public final class Part {
     }
 
     /**
-     * Ends the key signature at the specified score position within this part.
-     * The local override ends; effective queries fall back to parent scopes until the next local value.
+     * Ends the key signature at the specified score position within this part. The local override ends; effective
+     * queries fall back to parent scopes until the next local value.
      *
      * @param position the score position at which to end the key signature
      * @throws NullPointerException if position is null
@@ -238,8 +239,8 @@ public final class Part {
     }
 
     /**
-     * Removes the key signature state transition (Set or End) at the specified score position within this part.
-     * Removes only the transition at this exact position, potentially revealing an earlier state.
+     * Removes the key signature state transition (Set or End) at the specified score position within this part. Removes
+     * only the transition at this exact position, potentially revealing an earlier state.
      *
      * @param position the score position at which to remove the key signature state transition
      * @return true if a key signature state transition was removed, false otherwise
@@ -254,8 +255,8 @@ public final class Part {
      * Retrieves the local key signature at the specified score position within this part.
      *
      * @param position the score position at which to retrieve the local key signature
-     * @return an Optional containing the local key signature, empty if no Set is active at that position;
-     *         does not resolve inherited state
+     * @return an Optional containing the local key signature, empty if no Set is active at that position; does not
+     *     resolve inherited state
      * @throws NullPointerException if position is null
      */
     Optional<KeySignature> localKeySignatureAt(ScorePosition position) {
@@ -269,8 +270,8 @@ public final class Part {
     }
 
     /**
-     * Sets the instrument assignment from the specified score position until the next transition,
-     * replacing any transition at that position within this part.
+     * Sets the instrument assignment from the specified score position until the next transition, replacing any
+     * transition at that position within this part.
      *
      * @param position the score position at which to set the instrument assignment
      * @param assignment the instrument assignment to set
@@ -284,8 +285,8 @@ public final class Part {
     }
 
     /**
-     * Ends the instrument assignment at the specified score position within this part.
-     * The part remains unassigned until the next assignment; there is no inherited fallback.
+     * Ends the instrument assignment at the specified score position within this part. The part remains unassigned
+     * until the next assignment; there is no inherited fallback.
      *
      * @param position the score position at which to end the instrument assignment
      * @throws NullPointerException if position is null

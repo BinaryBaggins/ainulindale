@@ -19,8 +19,9 @@ import java.util.Set;
 /**
  * Provides selection-based note transposition.
  *
- * <p>This operation does not own selection state or mutate notes
- * directly. Composition remains the canonical mutation boundary.
+ * <p>
+ * This operation does not own selection state or mutate notes directly. Composition remains the canonical mutation
+ * boundary.
  */
 public final class NoteTransposition {
 
@@ -31,8 +32,8 @@ public final class NoteTransposition {
     /**
      * Transposes selected notes by the specified interval.
      *
-     * <p>The complete set of target pitches is calculated before
-     * requesting the atomic domain mutation.
+     * <p>
+     * The complete set of target pitches is calculated before requesting the atomic domain mutation.
      *
      * @param composition the composition to edit
      * @param selectedNoteIds the selected note identities

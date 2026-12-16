@@ -4,8 +4,8 @@ import io.github.binarybaggins.ainulindale.domain.math.Rational;
 import java.util.Objects;
 
 /**
- * Represents a position within a musical score as a rational number.
- * Provides methods for creating and manipulating score positions within a musical composition.
+ * Represents a position within a musical score as a rational number. Provides methods for creating and manipulating
+ * score positions within a musical composition.
  */
 public record ScorePosition(Rational value) implements Comparable<ScorePosition> {
     public static final ScorePosition ZERO = new ScorePosition(Rational.ZERO);
@@ -74,7 +74,8 @@ public record ScorePosition(Rational value) implements Comparable<ScorePosition>
      * Creates a new MusicalOffset instance by subtracting the given ScorePosition from this ScorePosition.
      *
      * @param other the ScorePosition to subtract from this ScorePosition
-     * @return a new MusicalOffset instance representing the difference between this ScorePosition and the given ScorePosition
+     * @return a new MusicalOffset instance representing the difference between this ScorePosition and the given
+     *     ScorePosition
      * @throws NullPointerException if the other ScorePosition is null
      */
     public MusicalOffset minus(ScorePosition other) {

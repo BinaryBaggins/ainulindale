@@ -88,7 +88,11 @@ class CompositionVoiceTest {
     }
 
     @ParameterizedTest(name = "remove voice at index {0}")
-    @CsvSource({ "0, 1, 2", "1, 0, 2", "2, 0, 1" })
+    @CsvSource({
+        "0, 1, 2",
+        "1, 0, 2",
+        "2, 0, 1"
+    })
     void removeVoicePreservesRemainingVoiceOrder(int removed, int expectedFirst, int expectedSecond) {
         Composition composition = Composition.create();
         PartId partId = composition.addPart();
@@ -132,7 +136,11 @@ class CompositionVoiceTest {
     }
 
     @ParameterizedTest(name = "move from {0} to {1}")
-    @CsvSource({ "2, 0, 2, 0, 1", "0, 2, 1, 2, 0", "1, 1, 0, 1, 2" })
+    @CsvSource({
+        "2, 0, 2, 0, 1",
+        "0, 2, 1, 2, 0",
+        "1, 1, 0, 1, 2"
+    })
     void moveVoicePreservesOrder(int fromIndex, int toIndex, int expectedFirst, int expectedSecond, int expectedThird) {
         Composition composition = Composition.create();
         PartId partId = composition.addPart();
@@ -168,7 +176,10 @@ class CompositionVoiceTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = { -1, 3 })
+    @ValueSource(ints = {
+        -1,
+        3
+    })
     void moveVoiceReturnsFailureForInvalidIndex(int index) {
         Composition composition = Composition.create();
         PartId partId = composition.addPart();
@@ -412,15 +423,17 @@ class CompositionVoiceTest {
         composition.addPart();
         VoiceId voiceId = composition.parts().getFirst().voices().getFirst().id();
 
-        assertThrows(NullPointerException.class, () ->
-            composition.setMeter((VoiceId) null, ScorePosition.ZERO, meter(4, 4))
+        assertThrows(
+            NullPointerException.class,
+            () -> composition.setMeter((VoiceId) null, ScorePosition.ZERO, meter(4, 4))
         );
         assertThrows(NullPointerException.class, () -> composition.setMeter(voiceId, null, meter(4, 4)));
         assertThrows(NullPointerException.class, () -> composition.setMeter(voiceId, ScorePosition.ZERO, null));
         assertThrows(NullPointerException.class, () -> composition.endMeter((VoiceId) null, ScorePosition.ZERO));
         assertThrows(NullPointerException.class, () -> composition.endMeter(voiceId, null));
-        assertThrows(NullPointerException.class, () ->
-            composition.removeMeterChange((VoiceId) null, ScorePosition.ZERO)
+        assertThrows(
+            NullPointerException.class,
+            () -> composition.removeMeterChange((VoiceId) null, ScorePosition.ZERO)
         );
         assertThrows(NullPointerException.class, () -> composition.removeMeterChange(voiceId, null));
         assertThrows(NullPointerException.class, () -> composition.meterAt((VoiceId) null, ScorePosition.ZERO));
@@ -575,15 +588,17 @@ class CompositionVoiceTest {
         VoiceId voiceId = composition.parts().getFirst().voices().getFirst().id();
         KeySignature keySignature = signature(DiatonicStep.F, PitchAlteration.of(1));
 
-        assertThrows(NullPointerException.class, () ->
-            composition.setKeySignature((VoiceId) null, ScorePosition.ZERO, keySignature)
+        assertThrows(
+            NullPointerException.class,
+            () -> composition.setKeySignature((VoiceId) null, ScorePosition.ZERO, keySignature)
         );
         assertThrows(NullPointerException.class, () -> composition.setKeySignature(voiceId, null, keySignature));
         assertThrows(NullPointerException.class, () -> composition.setKeySignature(voiceId, ScorePosition.ZERO, null));
         assertThrows(NullPointerException.class, () -> composition.endKeySignature((VoiceId) null, ScorePosition.ZERO));
         assertThrows(NullPointerException.class, () -> composition.endKeySignature(voiceId, null));
-        assertThrows(NullPointerException.class, () ->
-            composition.removeKeySignatureChange((VoiceId) null, ScorePosition.ZERO)
+        assertThrows(
+            NullPointerException.class,
+            () -> composition.removeKeySignatureChange((VoiceId) null, ScorePosition.ZERO)
         );
         assertThrows(NullPointerException.class, () -> composition.removeKeySignatureChange(voiceId, null));
         assertThrows(NullPointerException.class, () -> composition.keySignatureAt((VoiceId) null, ScorePosition.ZERO));

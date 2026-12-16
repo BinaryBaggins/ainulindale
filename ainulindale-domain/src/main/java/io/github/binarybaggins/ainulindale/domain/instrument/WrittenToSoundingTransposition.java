@@ -10,8 +10,8 @@ import java.util.Objects;
  */
 public record WrittenToSoundingTransposition(PitchInterval interval) {
     /**
-     * Represents the identity transposition, where written pitch equals sounding pitch.
-     * For example, a non-transposing instrument would use this transposition.
+     * Represents the identity transposition, where written pitch equals sounding pitch. For example, a non-transposing
+     * instrument would use this transposition.
      */
     public static final WrittenToSoundingTransposition IDENTITY = new WrittenToSoundingTransposition(
         PitchInterval.ZERO

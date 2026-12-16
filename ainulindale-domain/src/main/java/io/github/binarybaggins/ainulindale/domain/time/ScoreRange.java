@@ -20,6 +20,7 @@ public record ScoreRange(ScorePosition start, MusicalDuration duration) {
 
     /**
      * Returns the ending position of the range, calculated as the start position plus the duration.
+     *
      * @return the ending position of the range
      */
     public ScorePosition end() {

@@ -4,12 +4,12 @@ import io.github.binarybaggins.ainulindale.domain.pitch.PitchClass;
 import java.util.Objects;
 
 /**
- * Represents an immutable tonal context consisting of an
- * octave-independent tonal center and an ordered scale structure.
+ * Represents an immutable tonal context consisting of an octave-independent tonal center and an ordered scale
+ * structure.
  *
- * <p>The tonal center preserves structural pitch spelling.
- * The scale structure defines the relative scale degrees.
- * Neither component depends on a key signature or tuning.
+ * <p>
+ * The tonal center preserves structural pitch spelling. The scale structure defines the relative scale degrees. Neither
+ * component depends on a key signature or tuning.
  *
  * @param center the octave-independent tonal center
  * @param scaleStructure the relative scale structure

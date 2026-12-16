@@ -17,8 +17,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * Represents a voice in the composition domain.
- * A voice has a unique identifier and a collection of associated events.
+ * Represents a voice in the composition domain. A voice has a unique identifier and a collection of associated events.
  */
 public final class Voice {
 
@@ -79,8 +78,7 @@ public final class Voice {
     }
 
     /**
-     * Returns an unmodifiable live view of all events associated with this voice.
-     * Iteration order is unspecified.
+     * Returns an unmodifiable live view of all events associated with this voice. Iteration order is unspecified.
      *
      * @return an unmodifiable collection of voice events
      */
@@ -183,8 +181,8 @@ public final class Voice {
     }
 
     /**
-     * Sets the meter from the specified score position until the next transition,
-     * replacing any transition at that position within this voice.
+     * Sets the meter from the specified score position until the next transition, replacing any transition at that
+     * position within this voice.
      *
      * @param position the score position at which to set the meter
      * @param meter the meter to establish at the specified position
@@ -198,8 +196,8 @@ public final class Voice {
     }
 
     /**
-     * Ends the meter at the specified score position within this voice.
-     * The local override ends; effective queries fall back to parent scopes until the next local value.
+     * Ends the meter at the specified score position within this voice. The local override ends; effective queries fall
+     * back to parent scopes until the next local value.
      *
      * @param position the score position at which to end the meter
      * @throws NullPointerException if position is null
@@ -210,8 +208,8 @@ public final class Voice {
     }
 
     /**
-     * Removes the meter state transition (Set or End) at the specified score position within this voice.
-     * Removes only the transition at this exact position, potentially revealing an earlier state.
+     * Removes the meter state transition (Set or End) at the specified score position within this voice. Removes only
+     * the transition at this exact position, potentially revealing an earlier state.
      *
      * @param position the score position at which to remove the meter change
      * @return true if a meter change was removed, false otherwise
@@ -226,8 +224,8 @@ public final class Voice {
      * Retrieves the local meter at the specified score position within this voice.
      *
      * @param position the score position at which to retrieve the local meter
-     * @return an Optional containing the local meter, empty if no Set is active at that position;
-     *         does not resolve inherited state
+     * @return an Optional containing the local meter, empty if no Set is active at that position; does not resolve
+     *     inherited state
      * @throws NullPointerException if position is null
      */
     Optional<Meter> localMeterAt(ScorePosition position) {
@@ -241,8 +239,8 @@ public final class Voice {
     }
 
     /**
-     * Sets the key signature from the specified score position until the next transition,
-     * replacing any transition at that position within this voice.
+     * Sets the key signature from the specified score position until the next transition, replacing any transition at
+     * that position within this voice.
      *
      * @param position the score position at which to set the key signature
      * @param keySignature the key signature to set
@@ -256,8 +254,8 @@ public final class Voice {
     }
 
     /**
-     * Ends the key signature at the specified score position within this voice.
-     * The local override ends; effective queries fall back to parent scopes until the next local value.
+     * Ends the key signature at the specified score position within this voice. The local override ends; effective
+     * queries fall back to parent scopes until the next local value.
      *
      * @param position the score position at which to end the key signature
      * @throws NullPointerException if position is null
@@ -284,8 +282,8 @@ public final class Voice {
      * Retrieves the local key signature at the specified score position within this voice.
      *
      * @param position the score position at which to retrieve the local key signature
-     * @return an Optional containing the local key signature, empty if no Set is active at that position;
-     *         does not resolve inherited state
+     * @return an Optional containing the local key signature, empty if no Set is active at that position; does not
+     *     resolve inherited state
      * @throws NullPointerException if position is null
      */
     Optional<KeySignature> localKeySignatureAt(ScorePosition position) {

@@ -19,7 +19,12 @@ class FreeMeterTest {
 
     @Test
     void hasExactlyOneEnumConstant() {
-        assertArrayEquals(new FreeMeter[] { FreeMeter.INSTANCE }, FreeMeter.values());
+        assertArrayEquals(
+            new FreeMeter[] {
+                FreeMeter.INSTANCE
+            },
+            FreeMeter.values()
+        );
     }
 
     @Test

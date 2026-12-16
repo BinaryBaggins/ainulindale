@@ -27,7 +27,11 @@ class TempoTest {
     }
 
     static Rational[] invalidRationals() {
-        return new Rational[] { Rational.ZERO, Rational.of(-1, 1), Rational.of(2, -3) };
+        return new Rational[] {
+            Rational.ZERO,
+            Rational.of(-1, 1),
+            Rational.of(2, -3)
+        };
     }
 
     @ParameterizedTest
@@ -43,9 +47,18 @@ class TempoTest {
 
     static Rational[][] equivalentRationals() {
         return new Rational[][] {
-            { Rational.of(1, 2), Rational.of(2, 4) },
-            { Rational.of(3, 4), Rational.of(6, 8) },
-            { Rational.of(2, 3), Rational.of(4, 6) },
+            {
+                Rational.of(1, 2),
+                Rational.of(2, 4)
+            },
+            {
+                Rational.of(3, 4),
+                Rational.of(6, 8)
+            },
+            {
+                Rational.of(2, 3),
+                Rational.of(4, 6)
+            },
         };
     }
 

@@ -171,7 +171,10 @@ class CompositionBatchPitchTest {
         fixture.tie(first, second);
         fixture.tie(second, third);
 
-        assertInstanceOf(Success.class, fixture.composition().changeNotePitches(Map.of(first, D4, second, D4, third, D4)));
+        assertInstanceOf(
+            Success.class,
+            fixture.composition().changeNotePitches(Map.of(first, D4, second, D4, third, D4))
+        );
 
         assertEquals(D4, fixture.pitchOf(first));
         assertEquals(D4, fixture.pitchOf(second));

@@ -76,8 +76,7 @@ public final class InstrumentDefinition {
     }
 
     /**
-     * Returns the intrinsic written-to-sounding transposition
-     * of this instrument.
+     * Returns the intrinsic written-to-sounding transposition of this instrument.
      *
      * @return the instrument's intrinsic transposition
      */

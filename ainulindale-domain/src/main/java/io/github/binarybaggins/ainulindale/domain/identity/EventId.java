@@ -4,12 +4,13 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Represents a unique identifier for an event.
- * Encapsulates a UUID value and provides methods for creation and validation.
+ * Represents a unique identifier for an event. Encapsulates a UUID value and provides methods for creation and
+ * validation.
  */
 public record EventId(UUID value) {
     /**
      * Constructs a new event ID with the specified UUID value.
+     *
      * @param value the UUID value of the event ID
      * @throws NullPointerException if the value is null
      */
@@ -19,6 +20,7 @@ public record EventId(UUID value) {
 
     /**
      * Creates a new event ID with the specified UUID value.
+     *
      * @param value the UUID value of the event ID
      * @return the newly created event ID
      */
@@ -28,6 +30,7 @@ public record EventId(UUID value) {
 
     /**
      * Creates a new event ID with a randomly generated UUID value.
+     *
      * @return the newly created event ID
      */
     public static EventId create() {

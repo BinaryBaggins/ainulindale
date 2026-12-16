@@ -153,25 +153,14 @@ class CompositionMeterTest {
         composition.addPart();
 
         List<Part> partsBefore = List.copyOf(composition.parts());
-        List<Integer> voiceCountsBefore = composition
-            .parts()
-            .stream()
-            .map(part -> part.voices().size())
-            .toList();
+        List<Integer> voiceCountsBefore = composition.parts().stream().map(part -> part.voices().size()).toList();
 
         composition.setMeter(ScorePosition.of(0, 1), meter(4, 4));
         composition.endMeter(ScorePosition.of(4, 1));
         composition.removeMeterChange(ScorePosition.of(4, 1));
 
         assertEquals(partsBefore, composition.parts());
-        assertEquals(
-            voiceCountsBefore,
-            composition
-                .parts()
-                .stream()
-                .map(part -> part.voices().size())
-                .toList()
-        );
+        assertEquals(voiceCountsBefore, composition.parts().stream().map(part -> part.voices().size()).toList());
     }
 
     @Test

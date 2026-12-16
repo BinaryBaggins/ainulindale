@@ -56,29 +56,33 @@ class ScaleStructureTest {
 
     @Test
     void repeatedDiatonicOffsetIsRejected() {
-        assertThrows(IllegalArgumentException.class, () ->
-            ScaleStructure.of(List.of(degree(0, 0), degree(1, 2), degree(1, 3)))
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> ScaleStructure.of(List.of(degree(0, 0), degree(1, 2), degree(1, 3)))
         );
     }
 
     @Test
     void descendingDiatonicOffsetsAreRejected() {
-        assertThrows(IllegalArgumentException.class, () ->
-            ScaleStructure.of(List.of(degree(0, 0), degree(2, 4), degree(1, 5)))
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> ScaleStructure.of(List.of(degree(0, 0), degree(2, 4), degree(1, 5)))
         );
     }
 
     @Test
     void repeatedChromaticOffsetIsRejected() {
-        assertThrows(IllegalArgumentException.class, () ->
-            ScaleStructure.of(List.of(degree(0, 0), degree(1, 2), degree(2, 2)))
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> ScaleStructure.of(List.of(degree(0, 0), degree(1, 2), degree(2, 2)))
         );
     }
 
     @Test
     void descendingChromaticOffsetsAreRejected() {
-        assertThrows(IllegalArgumentException.class, () ->
-            ScaleStructure.of(List.of(degree(0, 0), degree(1, 3), degree(2, 2)))
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> ScaleStructure.of(List.of(degree(0, 0), degree(1, 3), degree(2, 2)))
         );
     }
 

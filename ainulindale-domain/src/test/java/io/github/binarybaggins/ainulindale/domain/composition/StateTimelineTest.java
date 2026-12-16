@@ -160,8 +160,9 @@ class StateTimelineTest {
             List.copyOf(snapshot.keySet())
         );
 
-        assertThrows(UnsupportedOperationException.class, () ->
-            snapshot.put(ScorePosition.of(2, 1), new StateTransition.Set<>("D"))
+        assertThrows(
+            UnsupportedOperationException.class,
+            () -> snapshot.put(ScorePosition.of(2, 1), new StateTransition.Set<>("D"))
         );
 
         assertThrows(UnsupportedOperationException.class, snapshot::clear);

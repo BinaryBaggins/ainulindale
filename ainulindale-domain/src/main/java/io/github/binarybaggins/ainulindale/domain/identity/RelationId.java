@@ -4,8 +4,8 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Represents a unique identifier for a relation.
- * Encapsulates a UUID value and provides methods for creation and validation.
+ * Represents a unique identifier for a relation. Encapsulates a UUID value and provides methods for creation and
+ * validation.
  */
 public record RelationId(UUID value) {
     /**
@@ -20,6 +20,7 @@ public record RelationId(UUID value) {
 
     /**
      * Creates a new relation ID with the specified UUID value.
+     *
      * @param value the UUID value of the relation ID
      * @return the newly created relation ID
      */
@@ -29,6 +30,7 @@ public record RelationId(UUID value) {
 
     /**
      * Creates a new relation ID with a randomly generated UUID value.
+     *
      * @return the newly created relation ID
      */
     public static RelationId create() {

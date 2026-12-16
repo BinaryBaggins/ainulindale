@@ -4,8 +4,8 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Represents a unique identifier for a part.
- * Encapsulates a UUID value and provides methods for creation and validation.
+ * Represents a unique identifier for a part. Encapsulates a UUID value and provides methods for creation and
+ * validation.
  */
 public record PartId(UUID value) {
     /**
@@ -20,6 +20,7 @@ public record PartId(UUID value) {
 
     /**
      * Creates a new part ID with the specified UUID value.
+     *
      * @param value the UUID value of the part ID
      * @return the newly created part ID
      */
@@ -29,6 +30,7 @@ public record PartId(UUID value) {
 
     /**
      * Creates a new part ID with a randomly generated UUID value.
+     *
      * @return the newly created part ID
      */
     public static PartId create() {

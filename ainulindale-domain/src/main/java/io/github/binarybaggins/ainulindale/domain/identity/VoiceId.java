@@ -4,8 +4,8 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Represents a unique identifier for a voice.
- * Encapsulates a UUID value and provides methods for creation and validation.
+ * Represents a unique identifier for a voice. Encapsulates a UUID value and provides methods for creation and
+ * validation.
  */
 public record VoiceId(UUID value) {
     /**
@@ -20,6 +20,7 @@ public record VoiceId(UUID value) {
 
     /**
      * Creates a new voice ID with the specified UUID value.
+     *
      * @param value the UUID value of the voice ID
      * @return the newly created voice ID
      */
@@ -29,6 +30,7 @@ public record VoiceId(UUID value) {
 
     /**
      * Creates a new voice ID with a randomly generated UUID value.
+     *
      * @return the newly created voice ID
      */
     public static VoiceId create() {

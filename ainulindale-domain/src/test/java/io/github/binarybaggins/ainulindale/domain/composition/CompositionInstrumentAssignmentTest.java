@@ -256,19 +256,22 @@ class CompositionInstrumentAssignmentTest {
         PartId partId = composition.addPart();
         InstrumentAssignment assignment = assignment();
 
-        assertThrows(NullPointerException.class, () ->
-            composition.setInstrumentAssignment(null, ScorePosition.ZERO, assignment)
+        assertThrows(
+            NullPointerException.class,
+            () -> composition.setInstrumentAssignment(null, ScorePosition.ZERO, assignment)
         );
         assertThrows(NullPointerException.class, () -> composition.setInstrumentAssignment(partId, null, assignment));
-        assertThrows(NullPointerException.class, () ->
-            composition.setInstrumentAssignment(partId, ScorePosition.ZERO, null)
+        assertThrows(
+            NullPointerException.class,
+            () -> composition.setInstrumentAssignment(partId, ScorePosition.ZERO, null)
         );
 
         assertThrows(NullPointerException.class, () -> composition.endInstrumentAssignment(null, ScorePosition.ZERO));
         assertThrows(NullPointerException.class, () -> composition.endInstrumentAssignment(partId, null));
 
-        assertThrows(NullPointerException.class, () ->
-            composition.removeInstrumentAssignmentChange(null, ScorePosition.ZERO)
+        assertThrows(
+            NullPointerException.class,
+            () -> composition.removeInstrumentAssignmentChange(null, ScorePosition.ZERO)
         );
         assertThrows(NullPointerException.class, () -> composition.removeInstrumentAssignmentChange(partId, null));
 

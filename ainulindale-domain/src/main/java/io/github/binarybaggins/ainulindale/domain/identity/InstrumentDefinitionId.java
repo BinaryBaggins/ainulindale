@@ -4,8 +4,8 @@ import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Represents a unique identifier for an instrument definition.
- * Encapsulates a UUID value and provides methods for creation and validation.
+ * Represents a unique identifier for an instrument definition. Encapsulates a UUID value and provides methods for
+ * creation and validation.
  */
 public record InstrumentDefinitionId(UUID value) {
     /**
@@ -20,6 +20,7 @@ public record InstrumentDefinitionId(UUID value) {
 
     /**
      * Creates a new instrument definition ID with the specified UUID value.
+     *
      * @param value the UUID value of the instrument definition ID
      * @return the newly created instrument definition ID
      */
@@ -29,6 +30,7 @@ public record InstrumentDefinitionId(UUID value) {
 
     /**
      * Creates a new instrument definition ID with a randomly generated UUID value.
+     *
      * @return the newly created instrument definition ID
      */
     public static InstrumentDefinitionId create() {
